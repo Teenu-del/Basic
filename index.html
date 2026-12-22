@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vattara Tracking</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vattara Tracking">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<style>
+:root{--red:#2563eb;--red2:#1d4ed8;--ink:#202124;--muted:#74777d;--line:#e8e9ec;--bg:#f5f6f8;--white:#fff;--green:#198754;--amber:#b7791f;--blue:#3267c8}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:#191a1d;color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-size:17px;font-weight:800;letter-spacing:.2px}.logo{height:36px;width:36px;background:var(--red);border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:20px}.brand small{display:block;color:#a9aaae;font-size:9px;letter-spacing:1.8px}.side-label{font-size:10px;letter-spacing:1.4px;color:#85878d;padding:0 11px;margin-bottom:4px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c8c9cd;text-align:left;padding:11px 12px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button:hover,.nav button.active{background:#343538;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--red)}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #37383b;padding:16px 8px;color:#aaa;font-size:11px}.main{min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.top-left{display:flex;align-items:center;gap:12px}.crumb{font-weight:700;font-size:15px}.subcrumb{color:#999;font-size:12px;margin-left:8px}.top-right{display:flex;align-items:center;gap:16px}.role-select{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;color:#333}.avatar{height:34px;width:34px;border-radius:50%;background:#dbeafe;color:var(--red);display:grid;place-items:center;font-weight:800}.content{padding:27px 30px;max-width:1500px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}.page-head h1{font-size:22px;margin:0 0 5px}.page-head p{margin:0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:7px;padding:9px 13px;background:var(--red);color:white;font-weight:650;font-size:12px}.btn:hover{background:var(--red2)}.btn.light{background:#fff;border:1px solid var(--line);color:#333}.btn.dark{background:#252629}.btn.small{padding:7px 10px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.metric{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px}.metric-top{display:flex;justify-content:space-between;color:#777;font-size:12px}.metric-icon{height:30px;width:30px;border-radius:8px;background:#eff6ff;color:var(--red);display:grid;place-items:center;font-size:16px}.metric strong{display:block;font-size:25px;margin:10px 0 2px}.metric small{color:#92949a;font-size:11px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:14px;margin:0}.panel-head p{font-size:11px;color:#92949a;margin:3px 0 0}.panel-body{padding:17px}.dashboard-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.map{height:290px;background-color:#edf0ed;position:relative;overflow:hidden;background-image:linear-gradient(33deg,transparent 47%,#d8dfd8 48%,#d8dfd8 50%,transparent 51%),linear-gradient(120deg,transparent 46%,#d8dfd8 47%,#d8dfd8 49%,transparent 50%);background-size:95px 85px}.map:before,.map:after{content:"";position:absolute;background:#fff;border:1px solid #dfe5df;transform:rotate(-25deg);width:120%;height:19px;left:-10%;top:38%}.map:after{transform:rotate(29deg);top:68%;height:13px}.road{position:absolute;width:80%;height:100%;border-left:5px solid #fff;border-right:5px solid #fff;left:42%;top:-5%;transform:rotate(25deg);opacity:.8}.map-pin{position:absolute;z-index:2;background:var(--red);color:#fff;width:25px;height:25px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 5px #5555}.map-pin span{transform:rotate(45deg);font-size:9px}.pin-label{position:absolute;z-index:3;background:#fff;border:1px solid #ddd;border-radius:5px;padding:4px 7px;font-size:10px;box-shadow:0 2px 5px #0001}.map-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:10px;color:#777;margin-top:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #f0f0f0;font-size:12px}th{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.6px;background:#fcfcfc}td{color:#45474b}.person{display:flex;align-items:center;gap:9px}.mini-avatar{width:29px;height:29px;border-radius:50%;background:#f0f1f4;display:grid;place-items:center;font-size:10px;font-weight:800;color:#555}.person b{display:block;font-size:12px}.person small{color:#999;font-size:10px}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;background:#f1f2f4;color:#666}.pill.green{background:#e7f5ec;color:#21824b}.pill.red{background:#fee2e2;color:#c43c37}.pill.amber{background:#fff4df;color:#9a681b}.pill.blue{background:#eaf1ff;color:#3563b8}.muted{color:#999}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 11px;min-width:210px;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb12}.section-gap{margin-top:17px}.hidden{display:none!important}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.visit-card{padding:14px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px}.visit-card:last-child{border:0}.visit-card b{font-size:12px}.visit-card p{margin:3px 0;color:#888;font-size:11px}.visit-card time{font-size:10px;color:#999}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:11px;color:#666;font-weight:650;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px;background:#fff;outline:none;font-size:12px}.field textarea{min-height:75px;resize:vertical}.field.full{grid-column:1/-1}.action-row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.warehouse-status{display:flex;align-items:center;justify-content:space-between;padding:17px;background:#fbfbfc;border:1px solid var(--line);border-radius:9px;margin-bottom:12px}.warehouse-status strong{font-size:18px}.status-actions{display:flex;gap:8px}.empty{padding:35px;text-align:center;color:#999;font-size:12px}.mobile-menu{display:none;border:0;background:#fff;font-size:21px}
+@media(max-width:1000px){.app{grid-template-columns:205px 1fr}.cards{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{position:fixed;z-index:20;left:-260px;top:0;bottom:0;width:245px;transition:.2s}.sidebar.open{left:0}.mobile-menu{display:block}.topbar{padding:0 15px;height:60px}.content{padding:20px 14px}.top-right{gap:8px}.subcrumb{display:none}.page-head{flex-direction:column}.cards{gap:9px}.metric{padding:12px}.metric strong{font-size:22px}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{padding:13px}.panel-body{padding:13px}.search{min-width:0;flex:1}.role-select{max-width:130px;font-size:11px}.map{height:235px}}
+
+.salesperson-head{align-items:center}
+.workday-control{display:flex;align-items:center;gap:10px;margin-left:auto}
+.workday-control label{font-size:12px;color:var(--muted);font-weight:600}
+.workday-control select{min-width:145px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#eff6ff;color:#1d4ed8;font-weight:700}
+.salesperson-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.location-required{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:11px;color:var(--green);font-weight:600}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+@media(max-width:700px){.salesperson-cards{grid-template-columns:1fr}.workday-control{width:100%;justify-content:flex-end}.salesperson-head{align-items:flex-start;flex-wrap:wrap}}
+</style>
+<style>
+.location-switch{position:relative;display:inline-block;width:48px;height:26px;margin-top:7px}
+.location-switch input{opacity:0;width:0;height:0}
+.location-slider{position:absolute;cursor:pointer;inset:0;background:#aab2bf;border-radius:20px;transition:.2s}
+.location-slider:before{content:"";position:absolute;height:20px;width:20px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0003}
+.location-switch input:checked + .location-slider{background:#16a34a}
+.location-switch input:checked + .location-slider:before{transform:translateX(22px)}
+.location-switch input:focus-visible + .location-slider{outline:3px solid #93c5fd;outline-offset:2px}
+</style>
+<style>
+.workday-field-visit{margin-top:22px;max-width:910px}
+.workday-field-visit .panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.workday-field-visit .panel-head h2{margin:0 0 5px}
+.workday-field-visit .panel-head p{margin:0;color:#7b8491}
+.workday-field-visit .panel-body{padding-top:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><span class="logo">V</span><span>VATTARA<small>TRACKING SOLUTION</small></span></div>
+ <div><div class="side-label" id="workspaceLabel">ADMIN WORKSPACE</div><div class="nav" id="navigation"></div></div>
+ <div class="side-bottom">Vattara Solutions<br>Tracking prototype · Demo data</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="top-left"><button class="mobile-menu" onclick="toggleSidebar()">☰</button><div><span class="crumb" id="topTitle">Overview</span><span class="subcrumb">/ Vattara Tracking</span></div></div><div class="top-right"><select class="role-select" id="roleSelect" aria-label="Switch demo role" onchange="switchRole(this.value)"><option value="Admin">Demo role: Admin</option><option value="Salesperson">Demo role: Salesperson</option><option value="Warehouse User">Demo role: Warehouse</option></select><div class="avatar" id="avatar">A</div></div></header>
+ <div class="content">
+  <section id="overview" class="page">
+   <div class="page-head"><div><h1>Good morning, Admin</h1><p>Here is what's happening across your field team today.</p></div><button class="btn" onclick="showPage('salespersons')">＋ Add salesperson</button></div>
+   <div class="cards">
+    <div class="metric"><div class="metric-top">Total Salespersons <span class="metric-icon">♙</span></div><strong>12</strong><small>Registered team members</small></div>
+    <div class="metric"><div class="metric-top">Currently Tracking <span class="metric-icon">⌖</span></div><strong>08</strong><small>Location updates active</small></div>
+    <div class="metric"><div class="metric-top">Today's Field Visits <span class="metric-icon">▣</span></div><strong>24</strong><small>Across all salespersons</small></div>
+    <div class="metric"><div class="metric-top">Warehouse Status <span class="metric-icon">▤</span></div><strong style="font-size:20px;color:var(--green)">Open</strong><small>Last updated today, 9:02 AM</small></div>
+   </div>
+   <div class="dashboard-grid">
+    <div class="panel"><div class="panel-head"><div><h2>Salesperson locations</h2><p>Illustrative map · Demo locations</p></div><button class="btn light small" onclick="showPage('live')">View tracking</button></div><div class="panel-body"><div class="map"><div class="road"></div><div class="map-pin" style="left:22%;top:25%"><span>1</span></div><div class="pin-label" style="left:27%;top:22%">Arun Kumar</div><div class="map-pin" style="left:61%;top:53%"><span>2</span></div><div class="pin-label" style="left:65%;top:51%">Priya</div><div class="map-pin" style="left:43%;top:76%"><span>3</span></div><div class="pin-label" style="left:47%;top:74%">Karthik</div></div><div class="map-legend"><span><i class="dot" style="background:var(--green)"></i>Tracking active</span><span><i class="dot" style="background:var(--red)"></i>Demo employee pin</span></div></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Recent field visits</h2><p>Latest salesperson updates</p></div><button class="btn light small" onclick="showPage('visits')">View all</button></div><div class="panel-body">
+     <div class="visit-card"><div><b>Arun Kumar · Sri Lakshmi Traders</b><p>Katpadi, Vellore</p><span class="pill green">Completed</span></div><time>10:42 AM</time></div>
+     <div class="visit-card"><div><b>Priya S · ABC Distributors</b><p>Gandhi Nagar, Vellore</p><span class="pill amber">Follow-up Required</span></div><time>10:18 AM</time></div>
+     <div class="visit-card"><div><b>Karthik R · Kumar Agencies</b><p>Gudiyatham</p><span class="pill red">Not Completed</span></div><time>9:55 AM</time></div>
+    </div></div>
+   </div>
+   <div class="panel section-gap"><div class="panel-head"><div><h2>Tracking alerts</h2><p>Events that may need admin attention</p></div><span class="pill amber">2 alerts</span></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Alert</th><th>Time</th><th>Status</th></tr></thead><tbody><tr><td>Manoj K</td><td>Location updates stopped</td><td>10:31 AM</td><td><span class="pill amber">Review</span></td></tr><tr><td>Vijay P</td><td>GPS disabled</td><td>9:48 AM</td><td><span class="pill red">Action needed</span></td></tr></tbody></table></div></div>
+  </section>
+  <section id="salespersons" class="page hidden">
+   <div class="page-head"><div><h1>Salespersons</h1><p>Register employees and manage their tracking accounts.</p></div><button class="btn" onclick="openModal('addModal')">＋ Add salesperson</button></div>
+   <div class="cards"><div class="metric"><div class="metric-top">Total employees</div><strong>12</strong><small>Registered accounts</small></div><div class="metric"><div class="metric-top">Tracking active</div><strong>08</strong><small>Currently sharing location</small></div><div class="metric"><div class="metric-top">Not started</div><strong>03</strong><small>Workday not started</small></div><div class="metric"><div class="metric-top">Alerts</div><strong>01</strong><small>Requires attention</small></div></div>
+   <div class="panel"><div class="panel-head"><h2>Employee accounts</h2><div class="toolbar"><input class="search" placeholder="Search name or mobile..." oninput="filterTable(this,'salesTable')"></div></div><div class="table-wrap"><table id="salesTable"><thead><tr><th>Salesperson</th><th>Mobile number</th><th>Today's status</th><th>Last update</th><th>Action</th></tr></thead><tbody>
+    <tr><td><div class="person"><span class="mini-avatar">AK</span><span><b>Arun Kumar</b><small>EMP001</small></span></div></td><td>98765 43210</td><td><span class="pill green">Tracking</span></td><td>Just now</td><td><button class="btn light small" onclick="showPage('live')">View</button></td></tr>
+    <tr><td><div class="person"><span class="mini-avatar">PS</span><span><b>Priya S</b><small>EMP002</small></span></div></td><td>98765 12340</td><td><span class="pill green">Tracking</span></td><td>30 sec ago</td><td><button class="btn light small" onclick="showPage('live')">View</button></td></tr>
+    <tr><td><div class="person"><span class="mini-avatar">KR</span><span><b>Karthik R</b><small>EMP003</small></span></div></td><td>97890 12345</td><td><span class="pill green">Tracking</span></td><td>1 min ago</td><td><button class="btn light small" onclick="showPage('live')">View</button></td></tr>
+    <tr><td><div class="person"><span class="mini-avatar">MK</span><span><b>Manoj K</b><small>EMP004</small></span></div></td><td>98940 56781</td><td><span class="pill amber">Update stopped</span></td><td>10:31 AM</td><td><button class="btn light small" onclick="showPage('messages')">Message</button></td></tr>
+    <tr><td><div class="person"><span class="mini-avatar">VP</span><span><b>Vijay P</b><small>EMP005</small></span></div></td><td>90031 45678</td><td><span class="pill red">GPS disabled</span></td><td>9:48 AM</td><td><button class="btn light small" onclick="showPage('messages')">Message</button></td></tr>
+   </tbody></table></div></div>
+  </section>
+  <section id="live" class="page hidden">
+   <div class="page-head"><div><h1>Live Tracking</h1><p>View salesperson positions and recent location activity.</p></div><span class="pill green">● Demo tracking view</span></div>
+   <div class="panel"><div class="panel-head"><div><h2>Team location map</h2><p>Location pins shown here are sample prototype data, not live GPS.</p></div><input class="search" placeholder="Search salesperson..." oninput="filterTable(this,'liveTable')"></div><div class="panel-body"><div class="map" style="height:360px"><div class="road"></div><div class="map-pin" style="left:18%;top:26%"><span>1</span></div><div class="pin-label" style="left:22%;top:23%">Arun Kumar</div><div class="map-pin" style="left:59%;top:45%"><span>2</span></div><div class="pin-label" style="left:63%;top:43%">Priya S</div><div class="map-pin" style="left:39%;top:72%"><span>3</span></div><div class="pin-label" style="left:43%;top:70%">Karthik R</div></div></div></div>
+   <div class="panel section-gap"><div class="panel-head"><h2>Latest location updates</h2><span class="muted">Sample data</span></div><div class="table-wrap"><table id="liveTable"><thead><tr><th>Salesperson</th><th>Location</th><th>Latitude</th><th>Longitude</th><th>Last update</th><th>Status</th></tr></thead><tbody><tr><td>Arun Kumar</td><td>Katpadi, Vellore</td><td>12.9698</td><td>79.1559</td><td>10:45:30 AM</td><td><span class="pill green">Active</span></td></tr><tr><td>Priya S</td><td>Gandhi Nagar, Vellore</td><td>12.9342</td><td>79.1351</td><td>10:45:00 AM</td><td><span class="pill green">Active</span></td></tr><tr><td>Karthik R</td><td>Gudiyatham</td><td>12.9466</td><td>78.8738</td><td>10:44:30 AM</td><td><span class="pill green">Active</span></td></tr></tbody></table></div></div>
+  </section>
+  <section id="visits" class="page hidden">
+   <div class="page-head"><div><h1>Field Visits</h1><p>Review customer visits recorded by salespersons.</p></div><button class="btn" onclick="openModal('visitModal')">＋ Add demo visit</button></div>
+   <div class="cards"><div class="metric"><div class="metric-top">Total visits today</div><strong id="visitCount">24</strong><small>All employees</small></div><div class="metric"><div class="metric-top">Completed</div><strong>16</strong><small>Visit completed</small></div><div class="metric"><div class="metric-top">Follow-up required</div><strong>06</strong><small>Needs another visit</small></div><div class="metric"><div class="metric-top">Not completed</div><strong>02</strong><small>Unsuccessful visits</small></div></div>
+   <div class="panel"><div class="panel-head"><h2>Visit records</h2><div class="toolbar"><input class="search" placeholder="Search customer or salesperson..." oninput="filterTable(this,'visitTable')"><select class="role-select" onchange="filterStatus(this.value)"><option value="">All statuses</option><option>Completed</option><option>Follow-up Required</option><option>Not Completed</option></select></div></div><div class="table-wrap"><table id="visitTable"><thead><tr><th>Customer / Business</th><th>Salesperson</th><th>Location</th><th>Date & time</th><th>Status</th><th>Notes</th></tr></thead><tbody>
+    <tr><td>Sri Lakshmi Traders</td><td>Arun Kumar</td><td>Katpadi, Vellore</td><td>22 Dec · 10:42 AM</td><td><span class="pill green">Completed</span></td><td>Order details discussed</td></tr>
+    <tr><td>ABC Distributors</td><td>Priya S</td><td>Gandhi Nagar, Vellore</td><td>22 Dec · 10:18 AM</td><td><span class="pill amber">Follow-up Required</span></td><td>Call again tomorrow</td></tr>
+    <tr><td>Kumar Agencies</td><td>Karthik R</td><td>Gudiyatham</td><td>22 Dec · 9:55 AM</td><td><span class="pill red">Not Completed</span></td><td>Customer unavailable</td></tr>
+    <tr><td>New Star Stores</td><td>Arun Kumar</td><td>Vellore</td><td>22 Dec · 9:20 AM</td><td><span class="pill green">Completed</span></td><td>Product presentation</td></tr>
+   </tbody></table></div></div>
+  </section>
+  <section id="messages" class="page hidden">
+   <div class="page-head"><div><h1>Messages & Notes</h1><p>Send individual instructions and keep private employee notes.</p></div></div>
+   <div class="two-col">
+    <div class="panel"><div class="panel-head"><div><h2>Send a message</h2><p>Individual salesperson communication</p></div></div><div class="panel-body"><form onsubmit="sendMessage(event)"><div class="field"><label>Salesperson</label><select required><option value="">Select employee</option><option>Arun Kumar</option><option>Priya S</option><option>Karthik R</option><option>Manoj K</option></select></div><div class="field section-gap"><label>Message / Instruction</label><textarea required placeholder="Type your instruction here..."></textarea></div><div class="action-row"><button class="btn">Send message</button></div></form><div id="messageFeedback" class="muted" style="font-size:11px;margin-top:10px"></div></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Private employee notes</h2><p>Visible to admin only in this prototype</p></div></div><div class="panel-body"><form onsubmit="saveNote(event)"><div class="field"><label>Employee</label><select required><option value="">Select employee</option><option>Arun Kumar</option><option>Priya S</option><option>Karthik R</option><option>Manoj K</option></select></div><div class="field section-gap"><label>Private note</label><textarea required placeholder="Add an internal note..."></textarea></div><div class="action-row"><button class="btn">Save note</button></div></form><div id="noteFeedback" class="muted" style="font-size:11px;margin-top:10px"></div></div></div>
+   </div>
+   <div class="panel section-gap"><div class="panel-head"><h2>Recent communication</h2></div><div class="panel-body" id="commLog"><div class="visit-card"><div><b>Admin → Priya S</b><p>Please complete the pending follow-up visit.</p></div><time>Today · 9:30 AM</time></div><div class="visit-card"><div><b>Private note · Arun Kumar</b><p>Good customer coverage this week.</p></div><time>Yesterday</time></div></div></div>
+  </section>
+  <section id="warehouse" class="page hidden">
+   <div class="page-head"><div><h1>Warehouse Management</h1><p>View current warehouse status and opening / closing history.</p></div></div>
+   <div class="panel"><div class="panel-head"><div><h2>Current warehouse status</h2><p>Main warehouse · Vellore</p></div><span class="pill green" id="warehousePill">OPEN</span></div><div class="panel-body"><div class="warehouse-status"><div><span class="muted" style="font-size:11px">CURRENT STATUS</span><br><strong id="warehouseText" style="color:var(--green)">Open</strong><div class="muted" style="font-size:11px">Last updated by Warehouse User · 9:02 AM</div></div><div class="status-actions"><button class="btn" onclick="setWarehouse('Open')">Mark Open</button><button class="btn dark" onclick="setWarehouse('Closed')">Mark Closed</button></div></div><p class="muted" style="font-size:11px;margin:0">In the actual system, each action records the user's details, date and timestamp and sends an instant notification to the admin.</p></div></div>
+   <div class="panel section-gap"><div class="panel-head"><h2>Opening & closing history</h2><span class="muted">Activity log · Demo data</span></div><div class="table-wrap"><table id="warehouseTable"><thead><tr><th>Action</th><th>Updated by</th><th>Date</th><th>Time</th><th>Notification</th></tr></thead><tbody><tr><td><span class="pill green">Opened</span></td><td>Warehouse User</td><td>22 Dec 2026</td><td>9:02 AM</td><td><span class="pill blue">Sent to admin</span></td></tr><tr><td><span class="pill red">Closed</span></td><td>Warehouse User</td><td>21 Dec 2026</td><td>6:15 PM</td><td><span class="pill blue">Sent to admin</span></td></tr><tr><td><span class="pill green">Opened</span></td><td>Warehouse User</td><td>21 Dec 2026</td><td>8:58 AM</td><td><span class="pill blue">Sent to admin</span></td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="salespersonHome" class="page hidden">
+   <div class="page-head salesperson-head">
+    <div><h1>Salesperson Dashboard</h1><p>Welcome, Arun Kumar.</p></div>
+    <div class="workday-control"><label for="workdayStatusSelect">Workday status</label><select id="workdayStatusSelect" onchange="setWorkdayStatus(this.value)"><option value="Not Started">Not Started</option><option value="In Progress" selected>In Progress</option><option value="Ended">Ended</option></select></div>
+    <div class="workday-control"><label for="locationTrackingToggle">Location tracking</label><label class="location-switch"><input type="checkbox" id="locationTrackingToggle" onchange="toggleLocationTracking(this.checked)"><span class="location-slider"></span></label><small id="locationTrackingMessage">Off — turn on to share your work location</small></div>
+   </div>
+   <div class="cards salesperson-cards">
+    <div class="metric"><div class="metric-top">Today's visits <span class="metric-icon">▣</span></div><strong id="myVisitCount">4</strong><small>Visits recorded today</small></div>
+    <div class="metric"><div class="metric-top">Pending follow-ups <span class="metric-icon">↻</span></div><strong>1</strong><small>Requires your attention</small></div>
+   </div>
+   <div class="panel workday-field-visit">
+    <div class="panel-head">
+     <div><h2>📍 Field Visit</h2><p>Record a customer visit with your current location and visit notes.</p></div>
+     <button class="btn" type="button" id="quickFieldVisitBtn" onclick="quickRecordFieldVisit()">📍 Record Field Visit</button>
+    </div>
+    <div class="panel-body">
+     <div class="field"><label for="quickVisitNote">Visit purpose / Notes (optional)</label><textarea id="quickVisitNote" placeholder="Example: Visited ABC Traders, discussed order status, met customer..."></textarea></div>
+     <div id="quickVisitFeedback" class="muted" style="font-size:11px;margin-top:8px">Click Record Field Visit to automatically capture GPS location and save the visit with date and time.</div>
+    </div>
+   </div>
+  </section>
+
+  <section id="myVisits" class="page hidden">
+   <div class="page-head"><div><h1>My Field Visits</h1><p>Record a customer visit and review your own visit history.</p></div></div>
+   <div class="two-col">
+    <div class="panel"><div class="panel-head"><div><h2>Make a Field Visit</h2><p>Capture visit details for admin review</p></div></div><div class="panel-body">
+     <form onsubmit="submitMyVisit(event)"><div class="field"><label>Customer / Business name</label><input required placeholder="Enter customer or business name"></div>
+      <div class="field section-gap"><label>Location / Address</label><input id="myVisitLocation" placeholder="Enter address or area"></div>
+      <div class="field section-gap"><label>Visit status</label><select required><option value="">Select status</option><option>Completed</option><option>Follow-up Required</option><option>Not Completed</option></select></div>
+      <div class="field section-gap"><label>Notes (optional)</label><textarea placeholder="Add visit details..."></textarea></div>
+      <div class="action-row"><button class="btn">Save Field Visit</button></div>
+     </form><p class="muted" style="font-size:10px;margin-top:8px">Use the Record Field Visit button on My Workday to automatically capture GPS and save a quick visit.</p>
+    </div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Visit submission guide</h2><p>What happens after you submit</p></div></div><div class="panel-body"><div class="visit-card"><div><b>1. Enter customer details</b><p>Add the customer name, location and optional notes.</p></div></div><div class="visit-card"><div><b>2. Select visit status</b><p>Choose Completed, Follow-up Required or Not Completed.</p></div></div><div class="visit-card"><div><b>3. Admin review</b><p>Your submitted visit appears in the admin's Field Visits section.</p></div></div></div></div>
+   </div>
+   <div class="panel section-gap"><div class="panel-head"><h2>My visit history</h2><input class="search" placeholder="Search my visits..." oninput="filterTable(this,'myVisitTable')"></div><div class="table-wrap"><table id="myVisitTable"><thead><tr><th>Customer / Business</th><th>Location</th><th>Date & Time</th><th>Status</th><th>Notes</th><th>GPS</th></tr></thead><tbody><tr><td>ABC Traders</td><td>Katpadi</td><td>22 Dec · 10:15 AM</td><td><span class="pill green">Completed</span></td><td>Product discussion</td><td>—</td></tr><tr><td>Sri Lakshmi Stores</td><td>Vellore</td><td>22 Dec · 11:40 AM</td><td><span class="pill amber">Follow-up Required</span></td><td>Call next week</td><td>—</td></tr><tr><td>Metro Agencies</td><td>Gudiyatham</td><td>21 Dec · 3:20 PM</td><td><span class="pill red">Not Completed</span></td><td>Customer unavailable</td><td>—</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="warehouseUserHome" class="page hidden">
+   <div class="page-head"><div><h1>Warehouse Status</h1><p>Update your warehouse opening and closing status.</p></div><span class="pill blue">Warehouse workspace</span></div>
+   <div class="panel"><div class="panel-head"><div><h2>My warehouse</h2><p>Main warehouse · Vellore</p></div><span class="pill green" id="warehouseUserPill">OPEN</span></div><div class="panel-body">
+    <div class="warehouse-status"><div><span class="muted" style="font-size:11px">CURRENT STATUS</span><br><strong id="warehouseUserText" style="color:var(--green)">Open</strong><div class="muted" style="font-size:11px">Last updated today · 9:02 AM</div></div><div class="status-actions"><button class="btn" onclick="setWarehouseUser('Open')">Mark Open</button><button class="btn dark" onclick="setWarehouseUser('Closed')">Mark Closed</button></div></div>
+    <p class="muted" style="font-size:11px">Each status update is recorded with your user details, date and time. In the live system, the admin will receive a notification.</p>
+   </div></div>
+   <div class="panel section-gap"><div class="panel-head"><div><h2>My status history</h2><p>Your warehouse updates only</p></div></div><div class="table-wrap"><table id="warehouseUserTable"><thead><tr><th>Action</th><th>Date</th><th>Time</th><th>Update status</th></tr></thead><tbody><tr><td><span class="pill green">Opened</span></td><td>22 Dec 2026</td><td>9:02 AM</td><td><span class="pill blue">Recorded</span></td></tr><tr><td><span class="pill red">Closed</span></td><td>21 Dec 2026</td><td>6:15 PM</td><td><span class="pill blue">Recorded</span></td></tr></tbody></table></div></div>
+  </section>
+ </div>
+</main>
+</div>
+<div id="addModal" class="modal hidden" style="position:fixed;inset:0;background:#0006;z-index:30;display:none;align-items:center;justify-content:center;padding:16px"><div class="panel" style="width:min(440px,100%);padding:20px"><div class="panel-head" style="padding:0 0 14px"><h2>Register salesperson</h2><button class="btn light small" onclick="closeModal('addModal')">✕</button></div><form onsubmit="addPerson(event)"><div class="field section-gap"><label>Full name</label><input required placeholder="Enter employee name"></div><div class="field section-gap"><label>Mobile number</label><input required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div><div class="action-row"><button type="button" class="btn light" onclick="closeModal('addModal')">Cancel</button><button class="btn">Register</button></div></form></div></div>
+<div id="visitModal" class="modal hidden" style="position:fixed;inset:0;background:#0006;z-index:30;display:none;align-items:center;justify-content:center;padding:16px"><div class="panel" style="width:min(500px,100%);padding:20px"><div class="panel-head" style="padding:0 0 14px"><h2>Add demo field visit</h2><button class="btn light small" onclick="closeModal('visitModal')">✕</button></div><form onsubmit="addVisit(event)"><div class="form-grid"><div class="field"><label>Customer / Business</label><input required placeholder="Business name"></div><div class="field"><label>Salesperson</label><select><option>Arun Kumar</option><option>Priya S</option><option>Karthik R</option></select></div><div class="field"><label>Location</label><input placeholder="Address / area"></div><div class="field"><label>Visit status</label><select><option>Completed</option><option>Follow-up Required</option><option>Not Completed</option></select></div><div class="field full"><label>Notes</label><textarea placeholder="Optional notes"></textarea></div></div><div class="action-row"><button type="button" class="btn light" onclick="closeModal('visitModal')">Cancel</button><button class="btn">Save visit</button></div></form></div></div>
+<script>
+const titles={overview:'Overview',salespersons:'Salespersons',live:'Live Tracking',visits:'Field Visits',messages:'Messages & Notes',warehouse:'Warehouse Management',salespersonHome:'My Workday',myVisits:'My Field Visits',warehouseUserHome:'Warehouse Status'};
+const roleMenus={
+ Admin:[['overview','▦','Overview'],['salespersons','♙','Salespersons'],['live','⌖','Live Tracking'],['visits','▣','Field Visits'],['messages','✉','Messages & Notes'],['warehouse','▤','Warehouse Management']],
+ Salesperson:[['salespersonHome','⌂','My Workday'],['myVisits','▣','My Field Visits']],
+ 'Warehouse User':[['warehouseUserHome','▤','Warehouse Status']]
+};
+let currentRole='Admin';
+function renderRoleMenu(role){
+ currentRole=role;
+ const nav=document.getElementById('navigation');
+ nav.innerHTML='';
+ roleMenus[role].forEach(([page,ico,label],index)=>{
+  const b=document.createElement('button');b.dataset.page=page;b.className=index===0?'active':'';
+  const s=document.createElement('span');s.className='ico';s.textContent=ico;b.appendChild(s);b.appendChild(document.createTextNode(label));
+  b.addEventListener('click',()=>showPage(page));nav.appendChild(b);
+ });
+ document.getElementById('workspaceLabel').textContent=role==='Admin'?'ADMIN WORKSPACE':role==='Salesperson'?'SALESPERSON WORKSPACE':'WAREHOUSE WORKSPACE';
+ document.getElementById('avatar').textContent=role==='Admin'?'A':role==='Salesperson'?'S':'W';
+}
+function showPage(id){
+ if(id==='salespersonHome')promptForSalespersonLocation();
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('#navigation button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.getElementById('topTitle').textContent=titles[id]||'Workspace';
+ document.getElementById('sidebar').classList.remove('open');window.scrollTo(0,0);
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function switchRole(role){
+ renderRoleMenu(role);
+ if(role==='Salesperson')showPage('salespersonHome');
+ else if(role==='Warehouse User')showPage('warehouseUserHome');
+ else showPage('overview');
+}
+renderRoleMenu('Admin');
+function setWorkdayStatus(status){const control=document.getElementById('workdayStatusSelect');if(control)control.value=status}
+function startWorkday(){setWorkdayStatus('In Progress')}
+function endWorkday(){setWorkdayStatus('Ended')}
+let locationTrackingEnabled = false;
+let locationWatchId = null;
+let latestWorkLocation = null;
+let locationPromptShown = false;
+
+function requestLocationPermission(){
+ if(!navigator.geolocation){
+  document.getElementById('locationTrackingMessage').textContent='GPS is not supported by this browser.';
+  return;
+ }
+ document.getElementById('locationTrackingMessage').textContent='Waiting for location permission…';
+ navigator.geolocation.getCurrentPosition(position=>{
+  latestWorkLocation={latitude:position.coords.latitude,longitude:position.coords.longitude,accuracy:position.coords.accuracy};
+  locationTrackingEnabled=true;
+  const toggle=document.getElementById('locationTrackingToggle');
+  if(toggle)toggle.checked=true;
+  document.getElementById('locationTrackingMessage').textContent='On — location access allowed';
+  if(navigator.geolocation.watchPosition){
+   locationWatchId=navigator.geolocation.watchPosition(pos=>{
+    latestWorkLocation={latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracy:pos.coords.accuracy};
+   },()=>{}, {enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+  }
+ },error=>{
+  locationTrackingEnabled=false;
+  const toggle=document.getElementById('locationTrackingToggle');
+  if(toggle)toggle.checked=false;
+  const msg=error.code===1?'Permission denied — allow location in browser settings.':error.code===2?'Location unavailable.':'Location request timed out.';
+  document.getElementById('locationTrackingMessage').textContent=msg;
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+function toggleLocationTracking(enabled){
+ if(enabled){
+  requestLocationPermission();
+ }else{
+  locationTrackingEnabled=false;
+  if(locationWatchId!==null){navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null;}
+  latestWorkLocation=null;
+  document.getElementById('locationTrackingMessage').textContent='Off — location tracking stopped';
+ }
+}
+function promptForSalespersonLocation(){
+ if(locationPromptShown)return;
+ locationPromptShown=true;
+ const toggle=document.getElementById('locationTrackingToggle');
+ if(toggle && !toggle.checked)requestLocationPermission();
+}
+
+let capturedVisitLocation = null;
+function quickRecordFieldVisit(){
+ const button=document.getElementById('quickFieldVisitBtn');
+ const feedback=document.getElementById('quickVisitFeedback');
+ const notes=document.getElementById('quickVisitNote').value.trim();
+ if(!navigator.geolocation){feedback.textContent='GPS is not supported by this browser. Visit was not saved.';return;}
+ button.disabled=true;feedback.textContent='Capturing current location and saving field visit…';
+ navigator.geolocation.getCurrentPosition(position=>{
+  const now=new Date();
+  const record={customer:'Field Visit',location:'GPS: '+position.coords.latitude.toFixed(6)+', '+position.coords.longitude.toFixed(6),dateTime:now.toISOString(),status:'Recorded',notes:notes||'No notes added',gps:{latitude:position.coords.latitude,longitude:position.coords.longitude,accuracy:position.coords.accuracy}};
+  const saved=JSON.parse(localStorage.getItem('vattaraMyFieldVisits')||'[]');saved.unshift(record);localStorage.setItem('vattaraMyFieldVisits',JSON.stringify(saved));
+  const tr=document.createElement('tr');
+  [record.customer,record.location,now.toLocaleDateString('en-GB')+' · '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+  const status=document.createElement('td');const pill=document.createElement('span');pill.className='pill green';pill.textContent='Recorded';status.appendChild(pill);tr.appendChild(status);
+  const note=document.createElement('td');note.textContent=record.notes;tr.appendChild(note);
+  const gps=document.createElement('td');const link=document.createElement('a');link.href='https://www.google.com/maps?q='+record.gps.latitude+','+record.gps.longitude;link.target='_blank';link.rel='noopener';link.textContent='View map';gps.appendChild(link);tr.appendChild(gps);
+  document.querySelector('#myVisitTable tbody').prepend(tr);
+  document.getElementById('myVisitCount').textContent=Number(document.getElementById('myVisitCount').textContent)+1;
+  document.getElementById('quickVisitNote').value='';
+  feedback.textContent='✓ Field visit saved with GPS location and timestamp.';
+  button.disabled=false;
+ },error=>{
+  feedback.textContent=error.code===1?'Location permission denied. Allow location in browser settings, then try again.':error.code===2?'Unable to determine location. Please try again.':'GPS request timed out. Please try again.';
+  button.disabled=false;
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+
+function submitMyVisit(e){
+ e.preventDefault();const f=e.target;const vals=[...f.querySelectorAll('input,select,textarea')].map(x=>x.value);
+ const now=new Date();
+ const record={
+  customer:vals[0],location:vals[1]||'Not provided',dateTime:now.toISOString(),
+  status:vals[2],notes:vals[3]||'',gps:null
+ };
+ const saved=JSON.parse(localStorage.getItem('vattaraMyFieldVisits')||'[]');
+ saved.unshift(record);
+ localStorage.setItem('vattaraMyFieldVisits',JSON.stringify(saved));
+ const tr=document.createElement('tr');
+ const cells=[record.customer,record.location,now.toLocaleDateString('en-GB')+' · '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})];
+ cells.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+ const status=document.createElement('td');const cls=vals[2]==='Completed'?'green':vals[2]==='Not Completed'?'red':'amber';status.innerHTML='<span class="pill '+cls+'"></span>';status.firstChild.textContent=vals[2];tr.appendChild(status);
+ const note=document.createElement('td');note.textContent=vals[3]||'—';tr.appendChild(note);
+ const gps=document.createElement('td');gps.textContent='—';tr.appendChild(gps);
+ document.querySelector('#myVisitTable tbody').prepend(tr);
+ document.getElementById('myVisitCount').textContent=Number(document.getElementById('myVisitCount').textContent)+1;
+ f.reset();
+ 
+ alert('Field visit saved in this browser. Connect a backend to share visits with the admin and other devices.');
+}
+function setWarehouseUser(status){
+ document.getElementById('warehouseUserText').textContent=status;
+ document.getElementById('warehouseUserText').style.color=status==='Open'?'var(--green)':'var(--red)';
+ const p=document.getElementById('warehouseUserPill');p.textContent=status.toUpperCase();p.className='pill '+(status==='Open'?'green':'red');
+ const now=new Date(),tr=document.createElement('tr'),a=document.createElement('td');
+ a.innerHTML='<span class="pill '+(status==='Open'?'green':'red')+'">'+(status==='Open'?'Opened':'Closed')+'</span>';tr.appendChild(a);
+ [now.toLocaleDateString('en-GB'),now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+ const rec=document.createElement('td');rec.innerHTML='<span class="pill blue">Recorded (Demo)</span>';tr.appendChild(rec);
+ document.querySelector('#warehouseUserTable tbody').prepend(tr);
+}
+function filterTable(input,id){let q=input.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
+function filterStatus(value){document.querySelectorAll('#visitTable tbody tr').forEach(r=>r.style.display=(!value||r.innerText.includes(value))?'':'none')}
+function openModal(id){let m=document.getElementById(id);m.classList.remove('hidden');m.style.display='flex'}
+function closeModal(id){let m=document.getElementById(id);m.classList.add('hidden');m.style.display='none'}
+function addPerson(e){e.preventDefault();alert('Demo: salesperson registration captured. Connect a backend to save real employee accounts.');closeModal('addModal');e.target.reset()}
+function addVisit(e){e.preventDefault();let f=e.target;let vals=[...f.querySelectorAll('input,select,textarea')].map(x=>x.value);let tbody=document.querySelector('#visitTable tbody');let tr=document.createElement('tr');let now=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});let status=vals[3];let cls=status==='Completed'?'green':status==='Not Completed'?'red':'amber';[vals[0],vals[1],vals[2]||'Address unavailable','22 Dec · '+now].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill '+cls+'"></span>';td.firstChild.textContent=status;tr.appendChild(td);let note=document.createElement('td');note.textContent=vals[4]||'—';tr.appendChild(note);tbody.prepend(tr);document.getElementById('visitCount').textContent=Number(document.getElementById('visitCount').textContent)+1;closeModal('visitModal');f.reset()}
+function sendMessage(e){e.preventDefault();document.getElementById('messageFeedback').textContent='Demo message added. Actual delivery requires app/backend integration.';e.target.reset()}
+function saveNote(e){e.preventDefault();document.getElementById('noteFeedback').textContent='Demo note saved for this screen. Persistent storage requires backend integration.';e.target.reset()}
+function setWarehouse(status){document.getElementById('warehouseText').textContent=status;document.getElementById('warehouseText').style.color=status==='Open'?'var(--green)':'var(--red)';let p=document.getElementById('warehousePill');p.textContent=status.toUpperCase();p.className='pill '+(status==='Open'?'green':'red');let tr=document.createElement('tr');let now=new Date();let action=document.createElement('td');action.innerHTML='<span class="pill '+(status==='Open'?'green':'red')+'">'+(status==='Open'?'Opened':'Closed')+'</span>';tr.appendChild(action);[ 'Warehouse User',now.toLocaleDateString('en-GB'),now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'} )].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let n=document.createElement('td');n.innerHTML='<span class="pill blue">Demo notification</span>';tr.appendChild(n);document.querySelector('#warehouseTable tbody').prepend(tr)}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(console.error));}</script>
+</body></html>
