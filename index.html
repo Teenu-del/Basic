@@ -50,7 +50,7 @@
  <div class="side-bottom">Vattara Solutions<br>Tracking prototype · Demo data</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="top-left"><button class="mobile-menu" onclick="toggleSidebar()">☰</button><div><span class="crumb" id="topTitle">Overview</span><span class="subcrumb">/ Vattara Tracking</span></div></div><div class="top-right"><select class="role-select" id="roleSelect" aria-label="Switch demo role" onchange="switchRole(this.value)"><option value="Admin">Demo role: Admin</option><option value="Salesperson">Demo role: Salesperson</option><option value="Warehouse User">Demo role: Warehouse</option></select><div class="avatar" id="avatar">A</div></div></header>
+ <header class="topbar"><div class="top-left"><button class="mobile-menu" onclick="toggleSidebar()">☰</button><div><span class="crumb" id="topTitle">Overview</span><span class="subcrumb">/ Vattara Tracking</span></div></div><div class="top-right"><select class="role-select" id="roleSelect" aria-label="Switch demo role" onchange="switchRole(this.value)"><option value="Admin">Demo role: Admin</option><option value="Salesperson">Demo role: Salesperson</option><!-- <option value="Warehouse User">Demo role: Warehouse</option> --></select><div class="avatar" id="avatar">A</div></div></header>
  <div class="content">
   <section id="overview" class="page">
    <div class="page-head"><div><h1>Good morning, Admin</h1><p>Here is what's happening across your field team today.</p></div><button class="btn" onclick="showPage('salespersons')">＋ Add salesperson</button></div>
@@ -58,7 +58,7 @@
     <div class="metric"><div class="metric-top">Total Salespersons <span class="metric-icon">♙</span></div><strong>12</strong><small>Registered team members</small></div>
     <div class="metric"><div class="metric-top">Currently Tracking <span class="metric-icon">⌖</span></div><strong>08</strong><small>Location updates active</small></div>
     <div class="metric"><div class="metric-top">Today's Field Visits <span class="metric-icon">▣</span></div><strong>24</strong><small>Across all salespersons</small></div>
-    <div class="metric"><div class="metric-top">Warehouse Status <span class="metric-icon">▤</span></div><strong style="font-size:20px;color:var(--green)">Open</strong><small>Last updated today, 9:02 AM</small></div>
+    <!-- <div class="metric"><div class="metric-top">Warehouse Status <span class="metric-icon">▤</span></div><strong style="font-size:20px;color:var(--green)">Open</strong><small>Last updated today, 9:02 AM</small></div> -->
    </div>
    <div class="dashboard-grid">
     <div class="panel"><div class="panel-head"><div><h2>Salesperson locations</h2><p>Illustrative map · Demo locations</p></div><button class="btn light small" onclick="showPage('live')">View tracking</button></div><div class="panel-body"><div class="map"><div class="road"></div><div class="map-pin" style="left:22%;top:25%"><span>1</span></div><div class="pin-label" style="left:27%;top:22%">Arun Kumar</div><div class="map-pin" style="left:61%;top:53%"><span>2</span></div><div class="pin-label" style="left:65%;top:51%">Priya</div><div class="map-pin" style="left:43%;top:76%"><span>3</span></div><div class="pin-label" style="left:47%;top:74%">Karthik</div></div><div class="map-legend"><span><i class="dot" style="background:var(--green)"></i>Tracking active</span><span><i class="dot" style="background:var(--red)"></i>Demo employee pin</span></div></div></div>
@@ -103,12 +103,12 @@
     <div class="panel"><div class="panel-head"><div><h2>Private employee notes</h2><p>Visible to admin only in this prototype</p></div></div><div class="panel-body"><form onsubmit="saveNote(event)"><div class="field"><label>Employee</label><select required><option value="">Select employee</option><option>Arun Kumar</option><option>Priya S</option><option>Karthik R</option><option>Manoj K</option></select></div><div class="field section-gap"><label>Private note</label><textarea required placeholder="Add an internal note..."></textarea></div><div class="action-row"><button class="btn">Save note</button></div></form><div id="noteFeedback" class="muted" style="font-size:11px;margin-top:10px"></div></div></div>
    </div>
    <div class="panel section-gap"><div class="panel-head"><h2>Recent communication</h2></div><div class="panel-body" id="commLog"><div class="visit-card"><div><b>Admin → Priya S</b><p>Please complete the pending follow-up visit.</p></div><time>Today · 9:30 AM</time></div><div class="visit-card"><div><b>Private note · Arun Kumar</b><p>Good customer coverage this week.</p></div><time>Yesterday</time></div></div></div>
-  </section><!--
-  <section id="warehouse" class="page hidden">
+  </section>
+  <!-- <section id="warehouse" class="page hidden">
    <div class="page-head"><div><h1>Warehouse Management</h1><p>View current warehouse status and opening / closing history.</p></div></div>
    <div class="panel"><div class="panel-head"><div><h2>Current warehouse status</h2><p>Main warehouse · Vellore</p></div><span class="pill green" id="warehousePill">OPEN</span></div><div class="panel-body"><div class="warehouse-status"><div><span class="muted" style="font-size:11px">CURRENT STATUS</span><br><strong id="warehouseText" style="color:var(--green)">Open</strong><div class="muted" style="font-size:11px">Last updated by Warehouse User · 9:02 AM</div></div><div class="status-actions"><button class="btn" onclick="setWarehouse('Open')">Mark Open</button><button class="btn dark" onclick="setWarehouse('Closed')">Mark Closed</button></div></div><p class="muted" style="font-size:11px;margin:0">In the actual system, each action records the user's details, date and timestamp and sends an instant notification to the admin.</p></div></div>
    <div class="panel section-gap"><div class="panel-head"><h2>Opening & closing history</h2><span class="muted">Activity log · Demo data</span></div><div class="table-wrap"><table id="warehouseTable"><thead><tr><th>Action</th><th>Updated by</th><th>Date</th><th>Time</th><th>Notification</th></tr></thead><tbody><tr><td><span class="pill green">Opened</span></td><td>Warehouse User</td><td>22 Dec 2026</td><td>9:02 AM</td><td><span class="pill blue">Sent to admin</span></td></tr><tr><td><span class="pill red">Closed</span></td><td>Warehouse User</td><td>21 Dec 2026</td><td>6:15 PM</td><td><span class="pill blue">Sent to admin</span></td></tr><tr><td><span class="pill green">Opened</span></td><td>Warehouse User</td><td>21 Dec 2026</td><td>8:58 AM</td><td><span class="pill blue">Sent to admin</span></td></tr></tbody></table></div></div>
-  </section>-->
+  </section> -->
 
   <section id="salespersonHome" class="page hidden">
    <div class="page-head salesperson-head">
@@ -148,25 +148,25 @@
    <div class="panel section-gap"><div class="panel-head"><h2>My visit history</h2><input class="search" placeholder="Search my visits..." oninput="filterTable(this,'myVisitTable')"></div><div class="table-wrap"><table id="myVisitTable"><thead><tr><th>Customer / Business</th><th>Location</th><th>Date & Time</th><th>Status</th><th>Notes</th><th>GPS</th></tr></thead><tbody><tr><td>ABC Traders</td><td>Katpadi</td><td>22 Dec · 10:15 AM</td><td><span class="pill green">Completed</span></td><td>Product discussion</td><td>—</td></tr><tr><td>Sri Lakshmi Stores</td><td>Vellore</td><td>22 Dec · 11:40 AM</td><td><span class="pill amber">Follow-up Required</span></td><td>Call next week</td><td>—</td></tr><tr><td>Metro Agencies</td><td>Gudiyatham</td><td>21 Dec · 3:20 PM</td><td><span class="pill red">Not Completed</span></td><td>Customer unavailable</td><td>—</td></tr></tbody></table></div></div>
   </section>
 
-  <section id="warehouseUserHome" class="page hidden">
+  <!-- <section id="warehouseUserHome" class="page hidden">
    <div class="page-head"><div><h1>Warehouse Status</h1><p>Update your warehouse opening and closing status.</p></div><span class="pill blue">Warehouse workspace</span></div>
    <div class="panel"><div class="panel-head"><div><h2>My warehouse</h2><p>Main warehouse · Vellore</p></div><span class="pill green" id="warehouseUserPill">OPEN</span></div><div class="panel-body">
     <div class="warehouse-status"><div><span class="muted" style="font-size:11px">CURRENT STATUS</span><br><strong id="warehouseUserText" style="color:var(--green)">Open</strong><div class="muted" style="font-size:11px">Last updated today · 9:02 AM</div></div><div class="status-actions"><button class="btn" onclick="setWarehouseUser('Open')">Mark Open</button><button class="btn dark" onclick="setWarehouseUser('Closed')">Mark Closed</button></div></div>
     <p class="muted" style="font-size:11px">Each status update is recorded with your user details, date and time. In the live system, the admin will receive a notification.</p>
    </div></div>
    <div class="panel section-gap"><div class="panel-head"><div><h2>My status history</h2><p>Your warehouse updates only</p></div></div><div class="table-wrap"><table id="warehouseUserTable"><thead><tr><th>Action</th><th>Date</th><th>Time</th><th>Update status</th></tr></thead><tbody><tr><td><span class="pill green">Opened</span></td><td>22 Dec 2026</td><td>9:02 AM</td><td><span class="pill blue">Recorded</span></td></tr><tr><td><span class="pill red">Closed</span></td><td>21 Dec 2026</td><td>6:15 PM</td><td><span class="pill blue">Recorded</span></td></tr></tbody></table></div></div>
-  </section>
+  </section> -->
  </div>
 </main>
 </div>
 <div id="addModal" class="modal hidden" style="position:fixed;inset:0;background:#0006;z-index:30;display:none;align-items:center;justify-content:center;padding:16px"><div class="panel" style="width:min(440px,100%);padding:20px"><div class="panel-head" style="padding:0 0 14px"><h2>Register salesperson</h2><button class="btn light small" onclick="closeModal('addModal')">✕</button></div><form onsubmit="addPerson(event)"><div class="field section-gap"><label>Full name</label><input required placeholder="Enter employee name"></div><div class="field section-gap"><label>Mobile number</label><input required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div><div class="action-row"><button type="button" class="btn light" onclick="closeModal('addModal')">Cancel</button><button class="btn">Register</button></div></form></div></div>
 <div id="visitModal" class="modal hidden" style="position:fixed;inset:0;background:#0006;z-index:30;display:none;align-items:center;justify-content:center;padding:16px"><div class="panel" style="width:min(500px,100%);padding:20px"><div class="panel-head" style="padding:0 0 14px"><h2>Add demo field visit</h2><button class="btn light small" onclick="closeModal('visitModal')">✕</button></div><form onsubmit="addVisit(event)"><div class="form-grid"><div class="field"><label>Customer / Business</label><input required placeholder="Business name"></div><div class="field"><label>Salesperson</label><select><option>Arun Kumar</option><option>Priya S</option><option>Karthik R</option></select></div><div class="field"><label>Location</label><input placeholder="Address / area"></div><div class="field"><label>Visit status</label><select><option>Completed</option><option>Follow-up Required</option><option>Not Completed</option></select></div><div class="field full"><label>Notes</label><textarea placeholder="Optional notes"></textarea></div></div><div class="action-row"><button type="button" class="btn light" onclick="closeModal('visitModal')">Cancel</button><button class="btn">Save visit</button></div></form></div></div>
 <script>
-const titles={overview:'Overview',salespersons:'Salespersons',live:'Live Tracking',visits:'Field Visits',messages:'Messages & Notes',warehouse:'Warehouse Management',salespersonHome:'My Workday',myVisits:'My Field Visits',warehouseUserHome:'Warehouse Status'};
+const titles={overview:'Overview',salespersons:'Salespersons',live:'Live Tracking',visits:'Field Visits',messages:'Messages & Notes',/* warehouse:'Warehouse Management', */salespersonHome:'My Workday',myVisits:'My Field Visits'/* ,warehouseUserHome:'Warehouse Status' */};
 const roleMenus={
- Admin:[['overview','▦','Overview'],['salespersons','♙','Salespersons'],['live','⌖','Live Tracking'],['visits','▣','Field Visits'],['messages','✉','Messages & Notes'],['warehouse','▤','Warehouse Management']],
+ Admin:[['overview','▦','Overview'],['salespersons','♙','Salespersons'],['live','⌖','Live Tracking'],['visits','▣','Field Visits'],['messages','✉','Messages & Notes']/* ,['warehouse','▤','Warehouse Management'] */],
  Salesperson:[['salespersonHome','⌂','My Workday'],['myVisits','▣','My Field Visits']],
- 'Warehouse User':[['warehouseUserHome','▤','Warehouse Status']]
+ /* 'Warehouse User':[['warehouseUserHome','▤','Warehouse Status']] */
 };
 let currentRole='Admin';
 function renderRoleMenu(role){
@@ -178,8 +178,8 @@ function renderRoleMenu(role){
   const s=document.createElement('span');s.className='ico';s.textContent=ico;b.appendChild(s);b.appendChild(document.createTextNode(label));
   b.addEventListener('click',()=>showPage(page));nav.appendChild(b);
  });
- document.getElementById('workspaceLabel').textContent=role==='Admin'?'ADMIN WORKSPACE':role==='Salesperson'?'SALESPERSON WORKSPACE':'WAREHOUSE WORKSPACE';
- document.getElementById('avatar').textContent=role==='Admin'?'A':role==='Salesperson'?'S':'W';
+ document.getElementById('workspaceLabel').textContent=role==='Admin'?'ADMIN WORKSPACE':'SALESPERSON WORKSPACE'/* :role==='Salesperson'?'SALESPERSON WORKSPACE':'WAREHOUSE WORKSPACE' */;
+ document.getElementById('avatar').textContent=role==='Admin'?'A':'S'/* :role==='Salesperson'?'S':'W' */;
 }
 function showPage(id){
  if(id==='salespersonHome')promptForSalespersonLocation();
@@ -193,7 +193,7 @@ function toggleSidebar(){document.getElementById('sidebar').classList.toggle('op
 function switchRole(role){
  renderRoleMenu(role);
  if(role==='Salesperson')showPage('salespersonHome');
- else if(role==='Warehouse User')showPage('warehouseUserHome');
+ /* else if(role==='Warehouse User')showPage('warehouseUserHome'); */
  else showPage('overview');
 }
 renderRoleMenu('Admin');
@@ -296,7 +296,7 @@ function submitMyVisit(e){
  
  alert('Field visit saved in this browser. Connect a backend to share visits with the admin and other devices.');
 }
-function setWarehouseUser(status){
+/* function setWarehouseUser(status){
  document.getElementById('warehouseUserText').textContent=status;
  document.getElementById('warehouseUserText').style.color=status==='Open'?'var(--green)':'var(--red)';
  const p=document.getElementById('warehouseUserPill');p.textContent=status.toUpperCase();p.className='pill '+(status==='Open'?'green':'red');
@@ -305,7 +305,7 @@ function setWarehouseUser(status){
  [now.toLocaleDateString('en-GB'),now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
  const rec=document.createElement('td');rec.innerHTML='<span class="pill blue">Recorded (Demo)</span>';tr.appendChild(rec);
  document.querySelector('#warehouseUserTable tbody').prepend(tr);
-}
+} */
 function filterTable(input,id){let q=input.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
 function filterStatus(value){document.querySelectorAll('#visitTable tbody tr').forEach(r=>r.style.display=(!value||r.innerText.includes(value))?'':'none')}
 function openModal(id){let m=document.getElementById(id);m.classList.remove('hidden');m.style.display='flex'}
@@ -314,7 +314,7 @@ function addPerson(e){e.preventDefault();alert('Demo: salesperson registration c
 function addVisit(e){e.preventDefault();let f=e.target;let vals=[...f.querySelectorAll('input,select,textarea')].map(x=>x.value);let tbody=document.querySelector('#visitTable tbody');let tr=document.createElement('tr');let now=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});let status=vals[3];let cls=status==='Completed'?'green':status==='Not Completed'?'red':'amber';[vals[0],vals[1],vals[2]||'Address unavailable','22 Dec · '+now].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill '+cls+'"></span>';td.firstChild.textContent=status;tr.appendChild(td);let note=document.createElement('td');note.textContent=vals[4]||'—';tr.appendChild(note);tbody.prepend(tr);document.getElementById('visitCount').textContent=Number(document.getElementById('visitCount').textContent)+1;closeModal('visitModal');f.reset()}
 function sendMessage(e){e.preventDefault();document.getElementById('messageFeedback').textContent='Demo message added. Actual delivery requires app/backend integration.';e.target.reset()}
 function saveNote(e){e.preventDefault();document.getElementById('noteFeedback').textContent='Demo note saved for this screen. Persistent storage requires backend integration.';e.target.reset()}
-function setWarehouse(status){document.getElementById('warehouseText').textContent=status;document.getElementById('warehouseText').style.color=status==='Open'?'var(--green)':'var(--red)';let p=document.getElementById('warehousePill');p.textContent=status.toUpperCase();p.className='pill '+(status==='Open'?'green':'red');let tr=document.createElement('tr');let now=new Date();let action=document.createElement('td');action.innerHTML='<span class="pill '+(status==='Open'?'green':'red')+'">'+(status==='Open'?'Opened':'Closed')+'</span>';tr.appendChild(action);[ 'Warehouse User',now.toLocaleDateString('en-GB'),now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'} )].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let n=document.createElement('td');n.innerHTML='<span class="pill blue">Demo notification</span>';tr.appendChild(n);document.querySelector('#warehouseTable tbody').prepend(tr)}
+/* function setWarehouse(status){document.getElementById('warehouseText').textContent=status;document.getElementById('warehouseText').style.color=status==='Open'?'var(--green)':'var(--red)';let p=document.getElementById('warehousePill');p.textContent=status.toUpperCase();p.className='pill '+(status==='Open'?'green':'red');let tr=document.createElement('tr');let now=new Date();let action=document.createElement('td');action.innerHTML='<span class="pill '+(status==='Open'?'green':'red')+'">'+(status==='Open'?'Opened':'Closed')+'</span>';tr.appendChild(action);[ 'Warehouse User',now.toLocaleDateString('en-GB'),now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'} )].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let n=document.createElement('td');n.innerHTML='<span class="pill blue">Demo notification</span>';tr.appendChild(n);document.querySelector('#warehouseTable tbody').prepend(tr)} */
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(console.error));}</script>
 </body></html>
